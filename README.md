@@ -15,12 +15,32 @@ Staff never chat in Messenger itself. Customers write on Facebook Messenger; age
 
 ```
 pancake2/
-  api/          # Rust webhook + inbox API
-  web/          # React staff UI
-  .env.example  # documented env vars (no secrets)
+  api/                 # Rust webhook + inbox API (+ Dockerfile)
+  web/                 # React staff UI (+ Dockerfile, nginx)
+  docker-compose.yml   # UI :5173, API :8080, SQLite volume api-data
+  .env.example         # documented env vars (no secrets)
 ```
 
-## Quick start (local)
+## Quick start (Docker)
+
+Requires Docker Desktop / Compose.
+
+```bash
+docker compose up --build -d
+```
+
+Open **http://localhost:5173** — nginx serves the React inbox and proxies `/api` to the Rust API.  
+SQLite lives in the `api-data` volume (no external DB). Demo login works without Meta secrets.
+
+Stop:
+
+```bash
+docker compose down
+```
+
+Optional: hit the API directly at http://localhost:8080/health. Pass Meta env vars via a `.env` file or `docker compose` environment if you want real webhook/Graph send.
+
+## Quick start (local without Docker)
 
 ### 1. API
 
