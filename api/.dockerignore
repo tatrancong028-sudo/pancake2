@@ -1,0 +1,9 @@
+target
+data
+.env
+*.db
+*.db-*
+.git
+.gitignore
+Dockerfile
+.dockerignore
